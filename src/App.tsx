@@ -1,12 +1,26 @@
-import { useState } from 'react'
+import { Suspense, lazy, useState } from 'react'
 import { ArrowUpRight, Check, Copy, Mail, X } from 'lucide-react'
-import { AboutTab } from '@/components/about-tab'
-import { CraftTab } from '@/components/craft-tab'
-import { ResumeDialog } from '@/components/resume-dialog'
 import { ScrollToTop } from '@/components/scroll-to-top'
 import { SiteFooter } from '@/components/site-footer'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { WorkTab } from '@/components/work-tab'
+
+const CraftTab = lazy(() =>
+  import('@/components/craft-tab').then((m) => ({ default: m.CraftTab })),
+)
+const AboutTab = lazy(() =>
+  import('@/components/about-tab').then((m) => ({ default: m.AboutTab })),
+)
+const ResumeDialog = lazy(() =>
+  import('@/components/resume-dialog').then((m) => ({ default: m.ResumeDialog })),
+)
+
+const VALID_TABS = new Set(['work', 'craft', 'about'])
+
+function getInitialTab() {
+  const param = new URLSearchParams(window.location.search).get('tab')
+  return param && VALID_TABS.has(param) ? param : 'work'
+}
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -29,7 +43,17 @@ export function App() {
   const [showBanner, setShowBanner] = useState(true)
   const [showInquiryPicker, setShowInquiryPicker] = useState(false)
   const [showResume, setShowResume] = useState(false)
+  const [activeTab, setActiveTab] = useState(getInitialTab)
   const [hoveredInquiry, setHoveredInquiry] = useState<string | null>(null)
+
+  function handleTabChange(next: string) {
+    if (!VALID_TABS.has(next)) return
+    setActiveTab(next)
+    const url = new URL(window.location.href)
+    if (next === 'work') url.searchParams.delete('tab')
+    else url.searchParams.set('tab', next)
+    window.history.replaceState({}, '', url)
+  }
 
   async function handleCopyEmail() {
     try {
@@ -183,7 +207,7 @@ export function App() {
 
           {/* Primary Navigation Tabs (Hick's Law: 3 text-only tabs) */}
           <section className="mt-8 sm:mt-10">
-            <Tabs defaultValue="work">
+            <Tabs value={activeTab} onValueChange={handleTabChange}>
               <TabsList
                 variant="line"
                 className="w-full justify-start gap-2 border-b pb-0"
@@ -213,11 +237,15 @@ export function App() {
               </TabsContent>
 
               <TabsContent value="craft" className="mt-7">
-                <CraftTab />
+                <Suspense fallback={null}>
+                  <CraftTab />
+                </Suspense>
               </TabsContent>
 
               <TabsContent value="about" className="mt-7">
-                <AboutTab />
+                <Suspense fallback={null}>
+                  <AboutTab />
+                </Suspense>
               </TabsContent>
             </Tabs>
           </section>
@@ -331,7 +359,11 @@ export function App() {
       </Dialog>
 
       {/* Resume Viewer Dialog */}
-      <ResumeDialog open={showResume} onOpenChange={setShowResume} />
+      {showResume ? (
+        <Suspense fallback={null}>
+          <ResumeDialog open={showResume} onOpenChange={setShowResume} />
+        </Suspense>
+      ) : null}
     </div>
   )
 }
