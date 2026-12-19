@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Update with your production domain once deployed
-Sitemap: https://example.com/sitemap.xml
+Sitemap: https://rexshimura-portfolio.vercel.app/sitemap.xml
