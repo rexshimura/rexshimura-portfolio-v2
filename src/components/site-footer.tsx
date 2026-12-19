@@ -129,7 +129,7 @@ export function SiteFooter({ onOpenInquiry, onOpenResume }: SiteFooterProps) {
             className="size-4 rounded-sm object-contain"
           />
           <span className="tabular-nums">
-            {PROFILE.name} · 2026
+            Rexshimura - Tech Portfolio 2026
           </span>
         </div>
 

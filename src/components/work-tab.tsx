@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { HoverScrollText } from '@/components/hover-scroll-text'
 import {
   ArrowLeft,
   ArrowRight,
@@ -344,57 +345,6 @@ function ProjectCard({
   )
 }
 
-interface HoverScrollTitleProps {
-  text: string
-  active: boolean
-}
-
-function HoverScrollTitle({ text, active }: HoverScrollTitleProps) {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const textRef = useRef<HTMLSpanElement>(null)
-  const [overflowPx, setOverflowPx] = useState(0)
-
-  useEffect(() => {
-    const container = containerRef.current
-    const span = textRef.current
-    if (!container || !span) return
-
-    function measure() {
-      if (!container || !span) return
-      const diff = Math.max(0, span.scrollWidth - container.clientWidth)
-      setOverflowPx(diff)
-    }
-
-    measure()
-    window.addEventListener('resize', measure)
-    return () => window.removeEventListener('resize', measure)
-  }, [text])
-
-  const shouldScroll = active && overflowPx > 0
-  const durationMs = Math.max(1400, overflowPx * 18)
-
-  return (
-    <div ref={containerRef} className="mt-1.5 overflow-hidden">
-      <h3 title={text} className="text-base font-semibold tracking-tight text-foreground">
-        <span
-          ref={textRef}
-          style={{
-            transform: shouldScroll
-              ? `translateX(-${overflowPx}px)`
-              : 'translateX(0px)',
-            transitionDuration: shouldScroll ? `${durationMs}ms` : '350ms',
-          }}
-          className={`inline-block whitespace-nowrap transition-transform ease-linear motion-reduce:transition-none ${
-            !shouldScroll && overflowPx > 0 ? 'max-w-full truncate align-bottom' : ''
-          }`}
-        >
-          {text}
-        </span>
-      </h3>
-    </div>
-  )
-}
-
 interface ProjectGridCardProps {
   project: ProjectItem
   index: number
@@ -455,7 +405,13 @@ function ProjectGridCard({
                 {project.year}
               </span>
             </div>
-            <HoverScrollTitle text={project.title} active={cardHovered} />
+            <HoverScrollText
+              as="h3"
+              text={project.title}
+              active={cardHovered}
+              containerClassName="mt-1.5"
+              className="text-base font-semibold tracking-tight text-foreground"
+            />
             <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
               {project.summary}
             </p>

@@ -897,4 +897,61 @@ export const CRAFT_HARDWARE: HardwareItem[] = [
     role: 'Mobile Testing',
     image: '/hardware/h5.png',
   },
+  {
+    id: 'hw-mic',
+    name: 'TNW K18 USB Condenser Microphone',
+    role: 'Audio Input',
+    image: '/hardware/h8.png',
+  },
+  {
+    id: 'hw-headset',
+    name: 'Onikuma X15 Pro Gaming Headset',
+    role: 'Audio Output',
+    image: '/hardware/h9.png',
+  },
+  {
+    id: 'hw-webcam',
+    name: 'ANSEN 2K 1080P HD USB Web Camera',
+    role: 'Video & Calls',
+    image: '/hardware/h10.png',
+  },
+]
+
+export interface MethodologyItem {
+  id: string
+  index: string
+  cadence: string
+  name: string
+  description: string
+  practices: string[]
+}
+
+export const CRAFT_METHODOLOGIES: MethodologyItem[] = [
+  {
+    id: 'agile',
+    index: '01',
+    cadence: 'Iterative',
+    name: 'Agile',
+    description:
+      'Short sprint cycles with continuous shipping, fast feedback loops, and adaptable scope as product requirements evolve.',
+    practices: ['Sprints', 'Incremental Delivery', 'Backlog Triage'],
+  },
+  {
+    id: 'rad',
+    index: '02',
+    cadence: 'Prototyping',
+    name: 'RAD',
+    description:
+      'Rapid Application Development focused on working UI prototypes, quick stakeholder validation, and modular component reuse.',
+    practices: ['Rapid Prototypes', 'Tight Feedback', 'Modular Reuse'],
+  },
+  {
+    id: 'waterfall',
+    index: '03',
+    cadence: 'Sequential',
+    name: 'Waterfall',
+    description:
+      'Structured phase-by-phase execution suited for fixed-scope systems, formal documentation, and hardware-software sign-offs.',
+    practices: ['Requirements', 'System Design', 'Verification'],
+  },
 ]

@@ -9,15 +9,18 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { GitHubStats } from '@/components/github-stats'
-import { RollingNumber } from '@/components/rolling-number'
-import { CERTIFICATIONS, CRAFT_GALLERY, CRAFT_HARDWARE } from '@/data/portfolio'
+import { HoverScrollText } from '@/components/hover-scroll-text'
+import {
+  CERTIFICATIONS,
+  CRAFT_GALLERY,
+  CRAFT_HARDWARE,
+  CRAFT_METHODOLOGIES,
+} from '@/data/portfolio'
 
 export function CraftTab() {
-  const [latency, setLatency] = useState(118)
-  const [isLoading, setIsLoading] = useState(false)
-  const [pulsing, setPulsing] = useState(false)
   const [expandedCert, setExpandedCert] = useState<string | null>(null)
   const [selectedGalleryIndex, setSelectedGalleryIndex] = useState<number | null>(null)
+  const [hoveredHardwareId, setHoveredHardwareId] = useState<string | null>(null)
 
   useEffect(() => {
     if (selectedGalleryIndex === null) return
@@ -38,87 +41,48 @@ export function CraftTab() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [selectedGalleryIndex])
 
-  function handleSimulateMetric() {
-    setPulsing(true)
-    setLatency((prev) => (prev === 118 ? 84 : prev === 84 ? 142 : 118))
-    window.setTimeout(() => setPulsing(false), 220)
-  }
-
   return (
     <div className="space-y-6">
-      {/* Interactive Micro-Demos */}
-      <div className="grid gap-3 sm:grid-cols-2">
-        <section className="animate-mask-reveal rounded-2xl border bg-card p-2">
-          <div className="flex h-full flex-col justify-between rounded-lg bg-background p-4">
-            <div>
-              <p className="text-xs font-medium text-muted-foreground">
-                01 · Rolling Numbers &amp; Tabular Alignment
-              </p>
-              <div className="mt-4 text-3xl font-semibold tracking-tight text-foreground">
-                <RollingNumber value={latency} suffix="ms" />
+      {/* Development Methodologies */}
+      <div className="space-y-3">
+        <h2 className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+          Methodologies
+        </h2>
+
+        <div className="grid gap-3 md:grid-cols-3">
+          {CRAFT_METHODOLOGIES.map((method, idx) => (
+            <article
+              key={method.id}
+              style={{ animationDelay: `${idx * 45}ms` }}
+              className="animate-mask-reveal rounded-2xl border bg-card p-2"
+            >
+              <div className="flex h-full flex-col justify-between rounded-xl bg-background p-4">
+                <div>
+                  <p className="text-xs font-medium text-muted-foreground">
+                    <span className="tabular-nums">{method.index}</span> · {method.cadence}
+                  </p>
+                  <h3 className="mt-2 text-base font-semibold tracking-tight text-foreground">
+                    {method.name}
+                  </h3>
+                  <p className="mt-1.5 max-w-[45ch] text-xs leading-relaxed text-muted-foreground">
+                    {method.description}
+                  </p>
+                </div>
+
+                <ul className="mt-4 flex flex-wrap gap-1.5">
+                  {method.practices.map((practice) => (
+                    <li
+                      key={practice}
+                      className="rounded-md bg-secondary px-2 py-0.5 text-[11px] font-medium text-secondary-foreground"
+                    >
+                      {practice}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <p className="mt-2 max-w-[42ch] text-sm leading-relaxed text-muted-foreground">
-                Digits roll vertically inside fixed-width tabular slots so surrounding text never shifts.
-              </p>
-            </div>
-
-            <div className="mt-5">
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={handleSimulateMetric}
-                className={`min-h-11 px-4 ${pulsing ? 'animate-pulse-confirm' : ''}`}
-              >
-                Cycle Latency
-              </Button>
-            </div>
-          </div>
-        </section>
-
-        <section
-          style={{ animationDelay: '45ms' }}
-          className="animate-mask-reveal rounded-2xl border bg-card p-2"
-        >
-          <div className="flex h-full flex-col justify-between rounded-lg bg-background p-4">
-            <div>
-              <p className="text-xs font-medium text-muted-foreground">
-                02 · Geometry-Matched Skeleton
-              </p>
-
-              <div className="mt-4 min-h-[84px]">
-                {isLoading ? (
-                  <div className="space-y-2.5" aria-busy="true" aria-label="Loading preview">
-                    <div className="h-5 w-40 animate-pulse rounded-md bg-muted" />
-                    <div className="h-4 w-full animate-pulse rounded-md bg-muted" />
-                    <div className="h-4 w-3/4 animate-pulse rounded-md bg-muted" />
-                  </div>
-                ) : (
-                  <div>
-                    <h3 className="text-base font-semibold tracking-tight text-foreground">
-                      Zero Layout Shift
-                    </h3>
-                    <p className="mt-1.5 max-w-[42ch] text-sm leading-relaxed text-muted-foreground">
-                      Placeholders mirror the exact height and width of the incoming text block.
-                    </p>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <div className="mt-5">
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() => setIsLoading((prev) => !prev)}
-                className="min-h-11 px-4"
-              >
-                {isLoading ? 'Show Content' : 'Preview Skeleton'}
-              </Button>
-            </div>
-          </div>
-        </section>
+            </article>
+          ))}
+        </div>
       </div>
 
       {/* Live GitHub Statistics */}
@@ -252,10 +216,12 @@ export function CraftTab() {
         </div>
 
         <div className="animate-mask-reveal rounded-2xl border bg-card p-2">
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
             {CRAFT_HARDWARE.map((device) => (
               <div
                 key={device.id}
+                onMouseEnter={() => setHoveredHardwareId(device.id)}
+                onMouseLeave={() => setHoveredHardwareId(null)}
                 className="group flex flex-col justify-between rounded-xl border bg-background p-2.5"
               >
                 <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg bg-muted/35 p-3">
@@ -267,9 +233,12 @@ export function CraftTab() {
                   />
                 </div>
                 <div className="mt-2.5 px-0.5">
-                  <p className="truncate text-xs font-medium text-foreground">
-                    {device.name}
-                  </p>
+                  <HoverScrollText
+                    as="p"
+                    text={device.name}
+                    active={hoveredHardwareId === device.id}
+                    className="text-xs font-medium text-foreground"
+                  />
                   <p className="truncate text-[11px] text-muted-foreground">
                     {device.role}
                   </p>
