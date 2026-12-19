@@ -80,6 +80,8 @@ A strict reference for every layout, interaction, typography, and motion decisio
   Do not prefix every heading, badge, card title, or bullet with a decorative Sparkles/Rocket/Zap/Brain icon. Only use an icon when it communicates functional state or affordance faster than text alone.
 - **Kill Stock & Extra Text Clichés**  
   No filler copy ("Passionate developer crafting seamless digital experiences...", "Let's build the future together", "Unlock your potential"). Write direct, specific, human-sounding copy. Every word must earn its space.
+- **Avoid Redundancy & Repeated Copy**  
+  Never repeat the same name, tagline, label, or motto across adjacent sections or tabs. Say it once in its highest-impact location.
 
 ---
 

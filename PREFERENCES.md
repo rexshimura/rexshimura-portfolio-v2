@@ -25,7 +25,43 @@ This file records my personal preferences, recurring choices, and workflow habit
 ## Identity & Brand
 
 - **Name:** John Paul P. Mahilom
-- **Also known as:** Rexshimura, Yi Zaha
+- **Display Tech Name:** Rexshimura (`Rex` in short)
+- **Fictional Name:** Yizaha
+- **Email:** `jpmahilom24@gmail.com` (Gmail compose link pre-filled with `to=jpmahilom24@gmail.com`)
+- **Top Bar Brand:** Ravenlabs Development (`/icon/ravenlabs.png`) — personal portfolio only, no separate team section
+- **Core Focus:** Context, Software, Web, AI Engineering, and Game Development
+- **Build Philosophy:** Optimization and directness first—lean, fast, straight-to-the-point execution always takes priority over visual ornament; design polish follows a solid, optimized core. Motto: *"Make it exist first, then improve it later."*
+- **Profile Image:** `/img/me3.jpg`
+
+---
+
+## Education
+
+- **Cebu Technological University – Main Campus** (`/icon/school_logo.png`) — Bachelor of Science in Information Technology (BSIT) · `4TH YEAR`
+- **Asian Institute of Computer Studies (AICS) – Cebu** (`/icon/aics.png`) — Information and Communications Technology (ICT Strand) · `SENIOR HIGH`
+- **Abellana National School** (`/icon/ans.png`) — Draftsmanship & Technical Drawing Specialization · `JUNIOR HIGH`
+
+---
+
+## Certifications
+
+- **freeCodeCamp — Responsive Web Design** (`/cert/ct_2.png`) · Issued July 20, 2023
+  - HTML5, CSS3, Flexbox, CSS Grid, and responsive layout strategies across devices.
+- **Interaction Design Foundation — UI/UX Design Fundamentals** (`/cert/ct_5.png`) · Issued May 25, 2024
+  - Wireframing, component-driven design systems, user journeys, and usability testing.
+- **Cisco Networking Academy — Cisco Networking Essentials** (`/cert/cisco.png`) · Issued April 15, 2024
+  - Networking protocols, IP routing, and network hardware architecture.
+
+---
+
+## Tech Stack
+
+- **Frameworks, Markup, Styles & Tools:** React, React Native, Expo, Inertia.js, Next.js, Vue, Vite, Laravel, Tailwind CSS, Bootstrap, Xendit, HTML5, CSS3, HTML, CSS
+- **Languages:** JavaScript, TypeScript, PHP, Java, Python, C, C++, C#, SQL, Bash, Shell Scripting
+- **Backend, Cloud & AI:** Node.js, Google Firebase, AWS, Vercel, Flask, Django, Groq AI, Gemini AI, OpenAI API, Supabase
+- **IoT & Networking:** Arduino UNO, Raspberry Pi, ESP32, Sensors, Cisco Packet Tracer, VLSM, IP Subnetting
+- **Databases & GUI:** MySQL, PostgreSQL, MongoDB, Firestore, QT Designer, Figma
+- **Tools & Productivity:** Git, GitHub, VS Code, Notion, Trello, JetBrains, Arduino IDE, ClickUp, Photoshop, Canva
 
 ---
 
@@ -48,4 +84,4 @@ This file records my personal preferences, recurring choices, and workflow habit
 
 *(Add items here automatically whenever a preference or request comes up more than once.)*
 
-- _None logged yet._
+- **No Redundancy:** Never repeat names, mottos, or identical text/labels across multiple sections of the same page.
