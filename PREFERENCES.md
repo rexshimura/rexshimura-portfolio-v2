@@ -28,6 +28,7 @@ This file records my personal preferences, recurring choices, and workflow habit
 - **Display Tech Name:** Rexshimura (`Rex` in short)
 - **Fictional Name:** Yizaha
 - **Email:** `jpmahilom24@gmail.com` (Gmail compose link pre-filled with `to=jpmahilom24@gmail.com`)
+- **Links:** GitHub (`rexshimura`), LinkedIn (`john-paul-mahilom-2557b7397`), ResearchGate (`John-Paul-Mahilom`), Instagram (`rexshimura`), TikTok (`@rexshimura`)
 - **Top Bar Brand:** Ravenlabs Development (`/icon/ravenlabs.png`) — personal portfolio only, no separate team section
 - **Core Focus:** Context, Software, Web, AI Engineering, and Game Development
 - **Build Philosophy:** Optimization and directness first—lean, fast, straight-to-the-point execution always takes priority over visual ornament; design polish follows a solid, optimized core. Motto: *"Make it exist first, then improve it later."*

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ArrowUpRight, Check, Copy, Mail, X } from 'lucide-react'
 import { AboutTab } from '@/components/about-tab'
 import { CraftTab } from '@/components/craft-tab'
+import { ResumeDialog } from '@/components/resume-dialog'
 import { ScrollToTop } from '@/components/scroll-to-top'
 import { SiteFooter } from '@/components/site-footer'
 import { ThemeToggle } from '@/components/theme-toggle'
@@ -27,6 +28,7 @@ export function App() {
   const [pulsingCopy, setPulsingCopy] = useState(false)
   const [showBanner, setShowBanner] = useState(true)
   const [showInquiryPicker, setShowInquiryPicker] = useState(false)
+  const [showResume, setShowResume] = useState(false)
   const [hoveredInquiry, setHoveredInquiry] = useState<string | null>(null)
 
   async function handleCopyEmail() {
@@ -43,7 +45,7 @@ export function App() {
 
   return (
     <div className="min-h-svh bg-background text-foreground">
-      <div className="mx-auto flex min-h-svh w-full max-w-3xl flex-col px-5 pt-6 pb-28 sm:px-8 sm:pt-10 sm:pb-28">
+      <div className="mx-auto flex min-h-svh w-full max-w-6xl flex-col px-5 pt-6 pb-28 sm:px-8 sm:pt-10 sm:pb-28 lg:px-10">
         {/* Top Utility Bar */}
         <header className="flex items-center justify-between">
           <a
@@ -148,22 +150,33 @@ export function App() {
                 <span>{copied ? 'Email Copied' : 'Copy Email'}</span>
               </Button>
 
-              <a
-                href={PROFILE.resumeUrl}
+              <button
+                type="button"
+                onClick={() => setShowResume(true)}
                 className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-accent"
               >
                 Resume
                 <ArrowUpRight className="size-3.5 text-muted-foreground" />
-              </a>
+              </button>
 
               <a
                 href={PROFILE.githubUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                aria-label="GitHub"
+                title="GitHub"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border px-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground sm:border-0 sm:px-3 sm:hover:bg-transparent"
               >
-                GitHub
-                <ArrowUpRight className="size-3.5" />
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="size-4 sm:hidden"
+                  aria-hidden="true"
+                >
+                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                </svg>
+                <span className="hidden sm:inline">GitHub</span>
+                <ArrowUpRight className="hidden size-3.5 sm:inline" />
               </a>
             </div>
           </section>
@@ -177,33 +190,33 @@ export function App() {
               >
                 <TabsTrigger
                   value="work"
-                  className="min-h-11 flex-none px-3 text-sm"
+                  className="min-h-11 flex-none px-2.5 text-xs sm:px-3 sm:text-sm"
                 >
                   Work
                 </TabsTrigger>
                 <TabsTrigger
                   value="craft"
-                  className="min-h-11 flex-none px-3 text-sm"
+                  className="min-h-11 flex-none px-2.5 text-xs sm:px-3 sm:text-sm"
                 >
                   Craft
                 </TabsTrigger>
                 <TabsTrigger
                   value="about"
-                  className="min-h-11 flex-none px-3 text-sm"
+                  className="min-h-11 flex-none px-2.5 text-xs sm:px-3 sm:text-sm"
                 >
                   About
                 </TabsTrigger>
               </TabsList>
 
-              <TabsContent value="work" className="mt-5">
+              <TabsContent value="work" className="mt-7">
                 <WorkTab />
               </TabsContent>
 
-              <TabsContent value="craft" className="mt-5">
+              <TabsContent value="craft" className="mt-7">
                 <CraftTab />
               </TabsContent>
 
-              <TabsContent value="about" className="mt-5">
+              <TabsContent value="about" className="mt-7">
                 <AboutTab />
               </TabsContent>
             </Tabs>
@@ -211,14 +224,17 @@ export function App() {
         </main>
 
         {/* Peak-End Closing Footer */}
-        <SiteFooter onOpenInquiry={() => setShowInquiryPicker(true)} />
+        <SiteFooter
+          onOpenInquiry={() => setShowInquiryPicker(true)}
+          onOpenResume={() => setShowResume(true)}
+        />
       </div>
 
       {/* Floating Bottom CTA Bar */}
       {showBanner ? (
         <aside
           aria-label="Contact prompt"
-          className="animate-mask-reveal fixed inset-x-0 bottom-4 z-40 mx-auto w-full max-w-3xl px-4 sm:px-8"
+          className="animate-mask-reveal fixed inset-x-0 bottom-4 z-40 mx-auto w-full max-w-6xl px-4 sm:px-8 lg:px-10"
         >
           <div className="flex items-center justify-between gap-3 rounded-2xl border bg-background/95 p-2 pl-4 shadow-lg backdrop-blur-md">
             <p className="min-w-0 text-xs font-medium text-foreground sm:text-sm">
@@ -313,6 +329,9 @@ export function App() {
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* Resume Viewer Dialog */}
+      <ResumeDialog open={showResume} onOpenChange={setShowResume} />
     </div>
   )
 }

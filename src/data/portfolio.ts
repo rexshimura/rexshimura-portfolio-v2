@@ -1,16 +1,58 @@
+export type ProjectCategory =
+  | 'Websites'
+  | 'Integrated AI'
+  | 'Desktop'
+  | 'Extensions'
+  | 'IoT'
+  | 'Games'
+  | 'Tools'
+
+export const PROJECT_CATEGORIES: ProjectCategory[] = [
+  'Websites',
+  'Integrated AI',
+  'Desktop',
+  'Extensions',
+  'IoT',
+  'Games',
+  'Tools',
+]
+
+export type ProjectMediaAsset = string | { light: string; dark: string }
+
+export function resolveMediaAsset(asset: ProjectMediaAsset, isDark: boolean): string {
+  return typeof asset === 'string' ? asset : isDark ? asset.dark : asset.light
+}
+
 export interface ProjectItem {
   id: string
   index: string
   title: string
   year: string
+  category: ProjectCategory
   featured?: boolean
   summary: string
   problem: string
   approach: string
   outcome: string
   stack: string[]
+  thumbnail?: ProjectMediaAsset
+  supportingImages?: ProjectMediaAsset[]
   liveUrl?: string
   repoUrl?: string
+}
+
+export interface ExperimentItem {
+  title: string
+  year: string
+  summary: string
+  url: string
+  thumbnail: string
+}
+
+export interface ProcessStep {
+  index: string
+  title: string
+  detail: string
 }
 
 export interface EducationItem {
@@ -31,19 +73,6 @@ export interface CertificationItem {
   tags: string[]
 }
 
-export interface ExperimentItem {
-  title: string
-  year: string
-  summary: string
-  url: string
-}
-
-export interface ProcessStep {
-  index: string
-  title: string
-  detail: string
-}
-
 export interface StackGroup {
   group: string
   items: string[]
@@ -61,7 +90,11 @@ export const PROFILE = {
   gmailComposeUrl:
     'https://mail.google.com/mail/?view=cm&fs=1&to=jpmahilom24@gmail.com&su=Project%20%2F%20Role%20Inquiry',
   githubUrl: 'https://github.com/rexshimura',
-  resumeUrl: '#resume',
+  linkedinUrl: 'https://www.linkedin.com/in/john-paul-mahilom-2557b7397/',
+  researchGateUrl: 'https://www.researchgate.net/profile/John-Paul-Mahilom',
+  instagramUrl: 'https://www.instagram.com/rexshimura/',
+  tiktokUrl: 'https://www.tiktok.com/@rexshimura',
+  resumeUrl: '/docs/john-paul-mahilom-resume.pdf',
   location: 'Cebu, Philippines (UTC+8)',
 } as const
 
@@ -103,132 +136,463 @@ export function buildGmailComposeUrl(subject: string) {
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'project-01',
-    index: '01',
-    title: 'Design System & Component Kit',
+    id: 'ensemble',
+    index: 'CAPSTONE',
+    title: 'Ensemble: Real-Time Video Collaboration & Freelance Marketplace',
     year: '2026',
+    category: 'Integrated AI',
     featured: true,
     summary:
-      'Accessible React + Tailwind primitive library built for sub-100ms interaction feedback.',
+      'A structure-first, real-time video collaboration workspace and freelance marketplace platform with integrated AI review workflows.',
     problem:
-      'Product teams were shipping inconsistent modals, jittery number counters, and bloated CSS.',
+      'Video editors and clients relied on scattered chat threads, static file links, and manual review notes.',
     approach:
-      'Standardized concentric corner tokens, tabular numeric utilities, and keyboard-first primitives on top of Base UI and Tailwind v4.',
+      'Built a unified workspace combining frame-accurate review, freelance matching, and AI-assisted feedback.',
     outcome:
-      'Cut UI bundle overhead by 34% and unified light/dark theming across 18 core views.',
-    stack: ['TypeScript', 'React', 'Tailwind v4', 'Base UI'],
-    liveUrl: 'https://example.com',
-    repoUrl: 'https://github.com/rexshimura',
+      'BSIT Capstone build at Cebu Technological University – Main Campus consolidating real-time collaboration and marketplace workflows.',
+    stack: ['Real-Time', 'Video-Collaboration', 'Marketplace', 'AI'],
+    thumbnail: {
+      light: '/projects/ensemble/thumb-light.jpg',
+      dark: '/projects/ensemble/thumb-dark.jpg',
+    },
+    supportingImages: [
+      {
+        light: '/projects/ensemble/en-l-1.png',
+        dark: '/projects/ensemble/en-d-1.png',
+      },
+      {
+        light: '/projects/ensemble/en-l-2.png',
+        dark: '/projects/ensemble/en-d-2.png',
+      },
+      {
+        light: '/projects/ensemble/en-l-3.png',
+        dark: '/projects/ensemble/en-d-3.png',
+      },
+      {
+        light: '/projects/ensemble/en-l-4.png',
+        dark: '/projects/ensemble/en-d-4.png',
+      },
+      {
+        light: '/projects/ensemble/en-l-5.png',
+        dark: '/projects/ensemble/en-d-5.png',
+      },
+      '/projects/ensemble/en-dl-6.png',
+    ],
   },
   {
-    id: 'project-02',
-    index: '02',
-    title: 'Realtime Telemetry Dashboard',
-    year: '2025',
-    featured: true,
-    summary:
-      'High-density metrics workspace with zero layout shift and geometry-matched skeleton states.',
-    problem:
-      'Live metric updates caused horizontal text jitter and jarring spinner flashes on route changes.',
-    approach:
-      'Enforced tabular-nums across all data cells, rolling digit transitions, and exact-geometry skeleton loaders.',
-    outcome:
-      'Eliminated CLS (0.00) and kept interaction latency under 120ms during 10k-row filtering.',
-    stack: ['React', 'TypeScript', 'Vite', 'TanStack Query'],
-    liveUrl: 'https://example.com',
-    repoUrl: 'https://github.com/rexshimura',
-  },
-  {
-    id: 'project-03',
-    index: '03',
-    title: 'Minimal Commerce Checkout',
-    year: '2025',
-    featured: true,
-    summary:
-      'Mobile-first checkout flow designed around Fitts’s Law and progressive disclosure.',
-    problem:
-      'High mobile drop-off caused by cramped touch targets and multi-page form redirects.',
-    approach:
-      'Collapsed steps into inline expanding containers with 44px+ touch targets and instant validation.',
-    outcome:
-      'Reduced mobile checkout completion time from 95s to 42s in usability testing.',
-    stack: ['TypeScript', 'React', 'Xendit', 'Tailwind CSS'],
-    repoUrl: 'https://github.com/rexshimura',
-  },
-  {
-    id: 'project-04',
-    index: '04',
-    title: 'Context Packager CLI',
-    year: '2026',
-    summary:
-      'Bundles repository structure, constraints, and diffs into deterministic LLM prompt context.',
-    problem:
-      'Manual copy-pasting of files into AI workflows wasted tokens and missed dependency context.',
-    approach:
-      'Built a fast file-graph walker with token-budget trimming and structured markdown output.',
-    outcome:
-      'Reduced prompt prep time by 70% while keeping context payloads under target token limits.',
-    stack: ['TypeScript', 'Node.js', 'CLI', 'Context Engineering'],
-    repoUrl: 'https://github.com/rexshimura',
-  },
-  {
-    id: 'project-05',
-    index: '05',
-    title: 'ESP32 Sensor Stream',
-    year: '2025',
-    summary:
-      'Lightweight MQTT-to-WebSocket bridge for real-time hardware telemetry.',
-    problem:
-      'Sensor readings from edge microcontrollers suffered from dropped packets and polling lag.',
-    approach:
-      'Paired ESP32 interrupt-driven sampling with a low-overhead Node.js WebSocket relay.',
-    outcome:
-      'Sustained sub-150ms sensor-to-browser updates across 4 concurrent hardware nodes.',
-    stack: ['C++', 'ESP32', 'Node.js', 'WebSockets'],
-    repoUrl: 'https://github.com/rexshimura',
-  },
-  {
-    id: 'project-06',
+    id: 'moalboal',
     index: '06',
-    title: 'Groq + Gemini Model Router',
-    year: '2025',
+    title: 'Moalboal Tourist Website',
+    year: '2023',
+    category: 'Websites',
     summary:
-      'Fallback-aware AI inference wrapper with latency and token budget tracking.',
+      'An interactive tourism web platform designed to highlight local attractions, guides, and seamless destination discovery for travelers visiting Moalboal.',
     problem:
-      'Single-provider API calls stalled user flows during rate limits or regional spikes.',
+      'Visitors lacked a centralized, fast-loading guide to local attractions, activities, and routes.',
     approach:
-      'Implemented automatic provider failover between Groq AI, Gemini AI, and OpenAI API.',
+      'Structured destination discovery into clean visual sections with mobile-first navigation.',
     outcome:
-      'Maintained 99.8% completion rate across structured extraction tasks.',
-    stack: ['Python', 'Flask', 'Groq AI', 'Gemini AI'],
-    repoUrl: 'https://github.com/rexshimura',
+      'Shipped live on Vercel with fast media browsing and clear local attraction directories.',
+    stack: ['Tourism', 'Webapp', 'Discovery'],
+    thumbnail: '/projects/moalboal/moalboal_1.png',
+    supportingImages: [
+      '/projects/moalboal/moalboal_2.png',
+      '/projects/moalboal/moalboal_3.png',
+      '/projects/moalboal/moalboal_4.png',
+      '/projects/moalboal/moalboal_5.png',
+      '/projects/moalboal/moalboal_6.png',
+      '/projects/moalboal/moalboal_7.png',
+    ],
+    repoUrl: 'https://github.com/Yohhannn/Moalboal_Tourist_Website',
+    liveUrl: 'https://moalboal-website.vercel.app/',
+  },
+  {
+    id: 'cookmate',
+    index: '01',
+    title: 'CookMate AI Chatbot',
+    year: '2025',
+    category: 'Integrated AI',
+    featured: true,
+    summary:
+      'AI Kitchen Assistant using natural language chat to generate and personalize recipes.',
+    problem:
+      'Home cooks needed quick recipe ideas tailored to available ingredients without digging through ad-heavy blogs.',
+    approach:
+      'Connected an LLM chat interface with structured recipe generation and personalization prompts.',
+    outcome:
+      'Deployed live frontend delivering instant ingredient-based meal suggestions.',
+    stack: ['AI', 'LLM', 'Chatbot'],
+    thumbnail: {
+      light: '/projects/cookmate/thumb.png',
+      dark: '/projects/cookmate/thumb-dark.png',
+    },
+    supportingImages: [
+      '/projects/cookmate/cookmate_1.png',
+      '/projects/cookmate/cookmate_2.png',
+      '/projects/cookmate/cookmate_3.png',
+      '/projects/cookmate/cookmate_4.png',
+      '/projects/cookmate/cookmate_5.png',
+      '/projects/cookmate/cookmate_6.png',
+      '/projects/cookmate/cookmate_7.png',
+    ],
+    repoUrl: 'https://github.com/rexshimura/CookMate',
+    liveUrl: 'https://cookmate-frontend.vercel.app/',
+  },
+  {
+    id: 'oprms',
+    index: '04',
+    title: 'Operational Requisition and Procurement Management System (OPRMS)',
+    year: '2025',
+    category: 'Websites',
+    summary:
+      'A web-based ERP platform for BCJ Logistics that integrates requisition, inventory, and procurement subsystems into a secure, role-based workflow.',
+    problem:
+      'Manual paper and spreadsheet handoffs slowed down requisition approvals and inventory tracking.',
+    approach:
+      'Built a role-based ERP unifying requisition, inventory, and procurement into one digital pipeline.',
+    outcome:
+      'Replaced manual tracking workflows for BCJ Logistics with auditable, role-gated operations.',
+    stack: ['ERP', 'Client-Based', 'Procurement', 'Management'],
+    thumbnail: '/projects/oprms/oprms_1.png',
+    supportingImages: [
+      '/projects/oprms/oprms_2.png',
+      '/projects/oprms/oprms_3.png',
+      '/projects/oprms/oprms_4.png',
+      '/projects/oprms/oprms_5.png',
+      '/projects/oprms/oprms_6.png',
+      '/projects/oprms/oprms_7.png',
+    ],
+    repoUrl:
+      'https://github.com/edmark1434/Operational-Requisition-and-Procurement-Management-System',
+  },
+  {
+    id: 'proev',
+    index: '02',
+    title: 'ProEv: Instructor Evaluation Profiling System with Facial Recognition',
+    year: '2025',
+    category: 'Integrated AI',
+    featured: true,
+    summary:
+      'Digital platform with integrated facial recognition (AWS) for secure profiling and evaluation.',
+    problem:
+      'Traditional instructor evaluations lacked identity verification and centralized profiling.',
+    approach:
+      'Integrated AWS facial recognition with secure evaluation workflows and analytics views.',
+    outcome:
+      'Delivered automated identity-verified evaluation profiling and reporting.',
+    stack: ['AWS', 'Facial Recognition', 'Evaluation', 'Profiling'],
+    thumbnail: {
+      light: '/projects/proev/thumb.png',
+      dark: '/projects/proev/thumb-dark.png',
+    },
+    supportingImages: [
+      '/projects/proev/banner.png',
+      '/projects/proev/face.png',
+      '/projects/proev/front.png',
+      '/projects/proev/stat.png',
+    ],
+    repoUrl: 'https://github.com/rexshimura/instructor-eval',
+  },
+  {
+    id: 'petmosphere',
+    index: '07',
+    title: 'Petmosphere',
+    year: '2024',
+    category: 'Websites',
+    summary:
+      'Centralized online adoption hub connecting future pet parents with animals in need.',
+    problem:
+      'Local shelters and adopters had no single organized directory to match pets with homes.',
+    approach:
+      'Created a centralized adoption web app with clear pet profiles and inquiry flows.',
+    outcome:
+      'Unified pet listings and adoption discovery into one accessible web platform.',
+    stack: ['Adoption', 'Webapp', 'Centralized'],
+    thumbnail: '/projects/petmosphere/petmosphere_5.png',
+    supportingImages: [
+      '/projects/petmosphere/petmosphere_2.png',
+      '/projects/petmosphere/petmosphere_3.png',
+      '/projects/petmosphere/petmosphere_4.png',
+      '/projects/petmosphere/petmosphere_1.png',
+    ],
+    repoUrl: 'https://github.com/Yohhannn/Petmosphere-System',
+  },
+  {
+    id: 'barangay-records',
+    index: '03',
+    title: 'MaPro: Barangay Records System',
+    year: '2025',
+    category: 'Websites',
+    featured: true,
+    summary:
+      'Streamlined operations hub for citizen data, automated statistics, and transaction logging.',
+    problem:
+      'Manual barangay record-keeping made citizen lookups and statistical reporting slow and error-prone.',
+    approach:
+      'Automated citizen record indexing, transaction logs, and summary statistics.',
+    outcome:
+      'Centralized community records and sped up daily administrative reporting.',
+    stack: ['Python', 'QT Designer', 'PostgreSQL', 'Automation'],
+    thumbnail: {
+      light: '/projects/mapro/thumb.png',
+      dark: '/projects/mapro/thumb-dark.png',
+    },
+    supportingImages: [
+      '/projects/mapro/6.png',
+      '/projects/mapro/1.jpg',
+      '/projects/mapro/2.jpg',
+      '/projects/mapro/4.jpg',
+      '/projects/mapro/5.jpg',
+      '/projects/mapro/3.jpg',
+      '/projects/mapro/7.jpg',
+    ],
+    repoUrl: 'https://github.com/rexshimura/barangay-records',
+  },
+  {
+    id: 'carut',
+    index: '08',
+    title: 'CARUT (Clipboard Auto-Redirector Utility)',
+    year: '2025',
+    category: 'Desktop',
+    summary:
+      'A lightweight, background automation engine designed to eliminate the tedious steps of manual screenshot saving.',
+    problem:
+      'Manually saving and sorting clipboard screenshots interrupted fast development workflows.',
+    approach:
+      'Built a low-overhead desktop background utility that intercepts and routes clipboard captures automatically.',
+    outcome:
+      'Published open-source utility with dedicated download page and zero manual save steps.',
+    stack: ['Automation', 'Utility', 'Desktop', 'Background'],
+    thumbnail: '/projects/carut/carut_1.png',
+    supportingImages: [
+      '/projects/carut/carut_2.png',
+      '/projects/carut/carut_3.png',
+      '/projects/carut/carut_4.png',
+      '/projects/carut/carut_5.png',
+    ],
+    repoUrl: 'https://github.com/rexshimura/clipboard-interceptor-util',
+    liveUrl: 'https://rexshimura.github.io/clipboard-interceptor-util/',
+  },
+  {
+    id: 'cropcap',
+    index: '09',
+    title: 'CropCap',
+    year: '2025',
+    category: 'Extensions',
+    summary:
+      'A simple crop & capture web extension turning clips into GIFs in seconds.',
+    problem:
+      'Recording quick UI demos into shareable GIFs usually required heavy desktop screen-recording tools.',
+    approach:
+      'Built a lightweight Chrome extension for instant region cropping and GIF export.',
+    outcome:
+      'Reduced clip-to-GIF capture to a single browser action.',
+    stack: ['GIF', 'Tool', 'Chrome Extension'],
+    thumbnail: '/projects/cropcap/cropcap_1.png',
+    supportingImages: [
+      '/projects/cropcap/cropcap_2.png',
+      '/projects/cropcap/cropcap_3.png',
+      '/projects/cropcap/cropcap_4.png',
+      '/projects/cropcap/cropcap_5.png',
+      '/projects/cropcap/cropcap_6.png',
+    ],
+    repoUrl: 'https://github.com/rexshimura/cropcap-chrome-extention-dev',
+    liveUrl:
+      'https://drive.google.com/uc?export=download&id=1NIWM3yVPCnX4Jhb3oz35dbt3VsfhGTie',
+  },
+  {
+    id: 'unit-battle-sim',
+    index: '11',
+    title: 'Unit Battle Simulator',
+    year: '2025',
+    category: 'Games',
+    summary:
+      'A red-vs-blue sandbox simulator built for strategic unit battle testing.',
+    problem:
+      'Testing unit matchups and wave balance required a fast, visual sandbox environment.',
+    approach:
+      'Implemented a browser-based red-vs-blue simulation loop with real-time unit interactions.',
+    outcome:
+      'Deployed playable simulator on GitHub Pages.',
+    stack: ['Game', 'Simulator', 'Battle'],
+    thumbnail: '/projects/unit-battle-sim/ubs_1.png',
+    supportingImages: [
+      '/projects/unit-battle-sim/ubs_2.png',
+      '/projects/unit-battle-sim/ubs_3.png',
+      '/projects/unit-battle-sim/ubs_4.png',
+      '/projects/unit-battle-sim/ubs_5.png',
+      '/projects/unit-battle-sim/ubs_6.png',
+      '/projects/unit-battle-sim/ubs_7.png',
+    ],
+    repoUrl: 'https://github.com/rexshimura/unit-battle',
+    liveUrl: 'https://rexshimura.github.io/unit_battle_simulator/',
+  },
+  {
+    id: 'fishtyper',
+    index: '05',
+    title: 'FishTyper',
+    year: '2025',
+    category: 'Games',
+    featured: true,
+    summary:
+      'A deep-sea survival typing game where you dive deeper every second and fend off aggressive marine life by typing.',
+    problem:
+      'Standard typing drills feel repetitive without escalating pressure or arcade feedback.',
+    approach:
+      'Combined depth-based difficulty scaling with word-targeted enemy encounters.',
+    outcome:
+      'Shipped playable arcade typing game on GitHub Pages.',
+    stack: ['Game', 'Typing', 'Survival', 'Arcade'],
+    thumbnail: '/projects/fishtyper/fishtyper_1.png',
+    supportingImages: [
+      '/projects/fishtyper/fishtyper_2.png',
+      '/projects/fishtyper/fishtyper_3.png',
+      '/projects/fishtyper/fishtyper_4.png',
+      '/projects/fishtyper/fishtyper_5.png',
+      '/projects/fishtyper/fishtyper_6.png',
+      '/projects/fishtyper/fishtyper_7.png',
+    ],
+    repoUrl: 'https://github.com/rexshimura/FishTyper',
+    liveUrl: 'https://rexshimura.github.io/FishTyper/',
+  },
+  {
+    id: 'cat-vs-evil',
+    index: '13',
+    title: 'Cat vs Evil',
+    year: '2025',
+    category: 'Games',
+    featured: true,
+    summary:
+      'A tower defense strategy game with themed worlds, a Field Almanac, and an Admin Studio map editor.',
+    problem:
+      'Balancing wave-based tower defense maps required custom tooling alongside core gameplay.',
+    approach:
+      'Built themed defense mechanics paired with an in-game Field Almanac and Admin Studio map editor.',
+    outcome:
+      'Completed full tower defense loop with custom map authoring tools.',
+    stack: ['Game', 'Tower Defense', 'Strategy'],
+    thumbnail: '/projects/cat-vs-evil/banner.jpg',
+    supportingImages: [
+      '/projects/cat-vs-evil/catvsevil_1.jpg',
+      '/projects/cat-vs-evil/catvsevil_2.jpg',
+      '/projects/cat-vs-evil/catvsevil_3.jpg',
+      '/projects/cat-vs-evil/catvsevil_4.jpg',
+      '/projects/cat-vs-evil/catvsevil_5.jpg',
+      '/projects/cat-vs-evil/catvsevil_6.jpg',
+    ],
+    repoUrl: 'https://github.com/rexshimura/cat-vs-evil',
+  },
+  {
+    id: 'ball-battle-sim',
+    index: '14',
+    title: 'Ball Battle Simulator',
+    year: '2025',
+    category: 'Games',
+    summary:
+      'A tactical physics-based sandbox battle simulator where you deploy armed balls onto Blue vs. Red zones and watch real-time combat.',
+    problem:
+      'Wanted a responsive physics sandbox supporting trajectory aiming, shields, and ability collisions.',
+    approach:
+      'Engineered real-time 2D arena physics with configurable loadouts and launch trajectories.',
+    outcome:
+      'Deployed live on Vercel with interactive arena combat.',
+    stack: ['Game', 'Simulator', 'Physics', 'Sandbox'],
+    thumbnail: '/projects/ball-battle-sim/banner.jpg',
+    supportingImages: [
+      '/projects/ball-battle-sim/bbs_1.png',
+      '/projects/ball-battle-sim/bbs_2.jpg',
+      '/projects/ball-battle-sim/bbs_3.jpg',
+      '/projects/ball-battle-sim/bbs_4.jpg',
+      '/projects/ball-battle-sim/bbs_5.png',
+      '/projects/ball-battle-sim/bbs_6.jpg',
+    ],
+    repoUrl: 'https://github.com/rexshimura/ball-battle-simulator',
+    liveUrl: 'https://ball-battle-simulator.vercel.app/',
+  },
+  {
+    id: 'soundlab',
+    index: '15',
+    title: 'SoundLab',
+    year: '2025',
+    category: 'Tools',
+    summary:
+      'An interactive web application for audio processing, sound design, and experimental media playback.',
+    problem:
+      'Experimenting with web audio playback and sound shaping needed a clean, browser-native interface.',
+    approach:
+      'Built an interactive Web Audio workspace for real-time audio manipulation.',
+    outcome:
+      'Shipped live on Vercel for browser-based sound experimentation.',
+    stack: ['Audio', 'Webapp', 'Sound', 'Tool'],
+    thumbnail: '/projects/soundlab/soundlab_1.png',
+    supportingImages: [
+      '/projects/soundlab/soundlab_2.png',
+      '/projects/soundlab/soundlab_3.png',
+      '/projects/soundlab/soundlab_4.png',
+      '/projects/soundlab/soundlab_5.png',
+      '/projects/soundlab/soundlab_6.png',
+      '/projects/soundlab/soundlab_7.png',
+    ],
+    repoUrl: 'https://github.com/rexshimura/project-soundlab',
+    liveUrl: 'https://project-soundlab.vercel.app/',
+  },
+  {
+    id: 'asciicam',
+    index: '16',
+    title: 'Ascii Cam',
+    year: '2025',
+    category: 'Tools',
+    summary:
+      'A live retro webcam app that converts your camera feed into customizable text art and framed PNG snapshots.',
+    problem:
+      'Rendering live video streams into crisp ASCII characters at smooth framerates in the browser.',
+    approach:
+      'Sampled HTML5 Canvas pixel luminance in real time and mapped to customizable ASCII character ramps.',
+    outcome:
+      'Deployed live on Vercel with one-click framed PNG snapshot exports.',
+    stack: ['ASCII', 'Webcam', 'Tool', 'Canvas'],
+    thumbnail: '/projects/asciicam/asciicam_1.png',
+    supportingImages: [
+      '/projects/asciicam/asciicam_2.png',
+      '/projects/asciicam/asciicam_3.png',
+      '/projects/asciicam/asciicam_4.png',
+      '/projects/asciicam/asciicam_5.png',
+      '/projects/asciicam/asciicam_6.png',
+      '/projects/asciicam/asciicam_7.png',
+    ],
+    repoUrl: 'https://github.com/rexshimura/ascii_cam',
+    liveUrl: 'https://rexshimura-ascii-cam.vercel.app/',
   },
 ]
 
 export const EXPERIMENTS: ExperimentItem[] = [
   {
-    title: 'Context Packager CLI',
-    year: '2026',
-    summary: 'Bundles repo structure and constraints into deterministic LLM prompt context.',
-    url: 'https://github.com/rexshimura',
-  },
-  {
-    title: 'ESP32 Sensor Stream',
+    title: 'CARUT Clipboard Utility',
     year: '2025',
-    summary: 'Lightweight MQTT-to-WebSocket bridge for real-time hardware telemetry.',
-    url: 'https://github.com/rexshimura',
+    summary: 'Background desktop engine eliminating manual screenshot saving.',
+    url: 'https://github.com/rexshimura/clipboard-interceptor-util',
+    thumbnail: '/projects/carut/carut_1.png',
   },
   {
-    title: 'Groq + Gemini Router',
+    title: 'CropCap Extension',
     year: '2025',
-    summary: 'Fallback-aware inference wrapper with latency and token budget tracking.',
-    url: 'https://github.com/rexshimura',
+    summary: 'Chrome extension turning cropped browser clips into GIFs in seconds.',
+    url: 'https://github.com/rexshimura/cropcap-chrome-extention-dev',
+    thumbnail: '/projects/cropcap/cropcap_1.png',
   },
   {
-    title: 'Concentric Radius Lint',
-    year: '2026',
-    summary: 'Small Tailwind utility check for nested container border-radius math.',
-    url: 'https://github.com/rexshimura',
+    title: 'SoundLab',
+    year: '2025',
+    summary: 'Browser-based audio processing and experimental media playback.',
+    url: 'https://project-soundlab.vercel.app/',
+    thumbnail: '/projects/soundlab/soundlab_1.png',
+  },
+  {
+    title: 'Ascii Cam',
+    year: '2025',
+    summary: 'Live retro webcam feed converted into customizable ASCII art.',
+    url: 'https://rexshimura-ascii-cam.vercel.app/',
+    thumbnail: '/projects/asciicam/asciicam_1.png',
   },
 ]
 
@@ -396,5 +760,141 @@ export const TECH_STACK: StackGroup[] = [
       'Photoshop',
       'Canva',
     ],
+  },
+]
+
+export interface GalleryItem {
+  id: string
+  src: string
+  caption: string
+}
+
+export const CRAFT_GALLERY: GalleryItem[] = [
+  {
+    id: 'gallery-01',
+    src: '/gallery/01.jpg',
+    caption: 'Debugging PySide6 controllers for Barangay Records & Statistics System.',
+  },
+  {
+    id: 'gallery-02',
+    src: '/gallery/02.jpg',
+    caption: 'Side-by-side TypeScript and live Requisitions UI for BCJ Logistics.',
+  },
+  {
+    id: 'gallery-03',
+    src: '/gallery/03.jpg',
+    caption: 'CookMate mobile responsive testing and Git commit log.',
+  },
+  {
+    id: 'gallery-04',
+    src: '/gallery/04.jpg',
+    caption: 'JetBrains Educational Pack renewal.',
+  },
+  {
+    id: 'gallery-05',
+    src: '/gallery/05.jpg',
+    caption: 'MaPro Laravel + React dashboard in local development.',
+  },
+  {
+    id: 'gallery-06',
+    src: '/gallery/06.jpg',
+    caption: 'Setting up Kali Linux & VirtualBox lab environment.',
+  },
+  {
+    id: 'gallery-07',
+    src: '/gallery/07.jpg',
+    caption: 'ASUS TUF Gaming A15 dev workstation.',
+  },
+  {
+    id: 'gallery-08',
+    src: '/gallery/08.jpg',
+    caption: 'Arduino, keypad, and breadboard sensor kit.',
+  },
+  {
+    id: 'gallery-09',
+    src: '/gallery/09.jpg',
+    caption: 'Figma Marketplace screens for Project Ensemble.',
+  },
+  {
+    id: 'gallery-10',
+    src: '/gallery/10.jpg',
+    caption: 'Ensemble interactive prototype flow wiring in Figma.',
+  },
+  {
+    id: 'gallery-11',
+    src: '/gallery/11.jpg',
+    caption: 'Arduino keypad and 16x2 LCD prototype with Arduino IDE.',
+  },
+  {
+    id: 'gallery-12',
+    src: '/gallery/12.jpg',
+    caption: 'IoT workbench wiring with coin acceptor, sensors, and microcontroller.',
+  },
+  {
+    id: 'gallery-13',
+    src: '/gallery/13.jpg',
+    caption: 'Completed IoT smart locker cabinet hardware build.',
+  },
+  {
+    id: 'gallery-14',
+    src: '/gallery/14.jpg',
+    caption: 'Bound BSIT Capstone manuscript for Project Ensemble (May 2026).',
+  },
+  {
+    id: 'gallery-15',
+    src: '/gallery/15.jpg',
+    caption: 'Late-night Discord co-working session on EnsembleProject.',
+  },
+]
+
+export interface HardwareItem {
+  id: string
+  name: string
+  role: string
+  image: string
+}
+
+export const CRAFT_HARDWARE: HardwareItem[] = [
+  {
+    id: 'hw-tuf',
+    name: 'ASUS TUF Gaming A15',
+    role: 'Primary Workstation',
+    image: '/hardware/h1.png',
+  },
+  {
+    id: 'hw-nvision',
+    name: 'N-Vision Monitor',
+    role: 'Primary Display',
+    image: '/hardware/h7.png',
+  },
+  {
+    id: 'hw-kaifan',
+    name: 'KAIFAN Monitor',
+    role: 'Secondary Display',
+    image: '/hardware/h6.png',
+  },
+  {
+    id: 'hw-razer',
+    name: 'Razer RGB Keyboard',
+    role: 'Input',
+    image: '/hardware/h2.png',
+  },
+  {
+    id: 'hw-lenovo',
+    name: 'Lenovo Laptop',
+    role: 'Secondary Machine',
+    image: '/hardware/h3.png',
+  },
+  {
+    id: 'hw-oppo',
+    name: 'OPPO Tablet',
+    role: 'Tablet Testing',
+    image: '/hardware/h4.png',
+  },
+  {
+    id: 'hw-vivo',
+    name: 'vivo Smartphone',
+    role: 'Mobile Testing',
+    image: '/hardware/h5.png',
   },
 ]
