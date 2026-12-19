@@ -420,7 +420,12 @@ export function GitHubStats() {
                   </div>
 
                   <div className="thin-scrollbar overflow-x-auto pb-2">
-                    <div className="inline-flex gap-[3px]">
+                    <div
+                      style={{
+                        gridTemplateColumns: `repeat(${data.contributionWeeks.length}, minmax(0, 1fr))`,
+                      }}
+                      className="grid min-w-[680px] gap-[3px]"
+                    >
                       {data.contributionWeeks.map((week, wIdx) => (
                         <div key={wIdx} className="flex flex-col gap-[3px]">
                           {week.map((day) => (
@@ -429,7 +434,7 @@ export function GitHubStats() {
                               title={`${day.count} contribution${
                                 day.count === 1 ? '' : 's'
                               } on ${day.date}`}
-                              className={`size-2.5 rounded-[2px] ${
+                              className={`aspect-square w-full rounded-[2px] ${
                                 LEVEL_CLASSES[day.level]
                               }`}
                             />
