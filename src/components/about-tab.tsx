@@ -1,6 +1,14 @@
 import { useEffect, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { ArrowUpRight, ChevronDown } from 'lucide-react'
 import { LangtonsAnt } from '@/components/langtons-ant'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
+import { PHILOSOPHY_PARAGRAPHS } from '@/data/philosophy'
 import { EDUCATION, PROFILE, TECH_STACK } from '@/data/portfolio'
 
 const BEYOND_CODE = [
@@ -22,12 +30,31 @@ const BEYOND_CODE = [
     detail: 'I watch donghua and read manhua and manga series.',
     sprite: '/icon/manhua-sprite.jpg',
   },
+  {
+    index: '04',
+    title: 'Chinese Mandarin',
+    detail: 'Currently learning Mandarin reading and vocabulary.',
+    sprite: '/icon/mandarin-sprite.png',
+  },
+  {
+    index: '05',
+    title: 'Mind Mapping Ideas',
+    detail: 'I map systems and ideas visually before building.',
+    sprite: '/icon/mindmap-sprite.png',
+  },
+  {
+    index: '06',
+    title: 'Philosophy & Psychology',
+    detail: 'Deeply interested in how people think and decide.',
+    sprite: '/icon/philosophy-sprite.png',
+  },
 ] as const
 
 const SPRITE_FRAMES = 4
 
 export function AboutTab() {
   const [showFavAlgo, setShowFavAlgo] = useState(false)
+  const [showPhilosophy, setShowPhilosophy] = useState(false)
   const [hoveredInterest, setHoveredInterest] = useState<string | null>(null)
   const [spriteFrame, setSpriteFrame] = useState(0)
 
@@ -58,13 +85,14 @@ export function AboutTab() {
                 Background
               </h2>
               <span className="text-xs text-muted-foreground">
-                Known as &ldquo;Rexshimura&rdquo;
+                Known as &ldquo;Rexshimura&rdquo; · &ldquo;Yizaha&rdquo;
               </span>
             </div>
             <p className="mt-1.5 max-w-[60ch] text-sm leading-relaxed text-muted-foreground">
               Based in {PROFILE.location} and currently a 4th-year BSIT student. I build
               lean, fast software from UI primitives and backend APIs to AI workflows and
-              games—prioritizing optimization and clarity before visual polish.
+              games—prioritizing optimization and clarity before visual polish, doing most
+              of my deep building as a night owl.
             </p>
           </div>
         </div>
@@ -159,20 +187,10 @@ export function AboutTab() {
             {BEYOND_CODE.map((item) => {
               const isHovered = hoveredInterest === item.title
               const frame = isHovered ? spriteFrame : 0
+              const isClickable = item.index === '06'
 
-              return (
-                <div
-                  key={item.title}
-                  onMouseEnter={() => {
-                    setHoveredInterest(item.title)
-                    setSpriteFrame(1)
-                  }}
-                  onMouseLeave={() => {
-                    setHoveredInterest(null)
-                    setSpriteFrame(0)
-                  }}
-                  className="group flex items-center gap-4 rounded-xl border bg-card p-3.5 transition-colors hover:border-foreground/25"
-                >
+              const inner = (
+                <>
                   <div
                     role="img"
                     aria-label={item.title}
@@ -189,51 +207,62 @@ export function AboutTab() {
                       <h3 className="text-sm font-medium text-foreground">
                         {item.title}
                       </h3>
-                      <span className="shrink-0 text-xs font-medium tabular-nums text-muted-foreground">
-                        {item.index}
+                      <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium tabular-nums text-muted-foreground">
+                        {isClickable ? (
+                          <>
+                            <span>{item.index} · Read</span>
+                            <ArrowUpRight className="size-3 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          </>
+                        ) : (
+                          item.index
+                        )}
                       </span>
                     </div>
                     <p className="mt-1 max-w-[45ch] text-xs leading-relaxed text-muted-foreground">
                       {item.detail}
                     </p>
                   </div>
+                </>
+              )
+
+              if (isClickable) {
+                return (
+                  <button
+                    key={item.title}
+                    type="button"
+                    onClick={() => setShowPhilosophy(true)}
+                    onMouseEnter={() => {
+                      setHoveredInterest(item.title)
+                      setSpriteFrame(1)
+                    }}
+                    onMouseLeave={() => {
+                      setHoveredInterest(null)
+                      setSpriteFrame(0)
+                    }}
+                    className="group flex min-h-11 w-full cursor-pointer items-center gap-4 rounded-xl border bg-card p-3.5 text-left transition-colors hover:border-foreground/35 focus-visible:outline-2 focus-visible:outline-ring"
+                  >
+                    {inner}
+                  </button>
+                )
+              }
+
+              return (
+                <div
+                  key={item.title}
+                  onMouseEnter={() => {
+                    setHoveredInterest(item.title)
+                    setSpriteFrame(1)
+                  }}
+                  onMouseLeave={() => {
+                    setHoveredInterest(null)
+                    setSpriteFrame(0)
+                  }}
+                  className="group flex items-center gap-4 rounded-xl border bg-card p-3.5 transition-colors hover:border-foreground/25"
+                >
+                  {inner}
                 </div>
               )
             })}
-          </div>
-        </div>
-      </section>
-
-      {/* Epithets */}
-      <section
-        style={{ animationDelay: '150ms' }}
-        className="animate-mask-reveal rounded-2xl border bg-card p-2"
-      >
-        <div className="rounded-lg bg-background p-4 sm:p-5">
-          <h2 className="text-sm font-semibold tracking-tight text-foreground">
-            Epithets
-          </h2>
-          <div className="mt-4 grid gap-6 sm:grid-cols-2">
-            <div>
-              <p className="text-xs font-medium tabular-nums text-muted-foreground">
-                01
-              </p>
-              <blockquote className="mt-1 text-sm font-medium tracking-tight text-foreground">
-                &ldquo;Cause and effect — all actions from before lead me to this moment.&rdquo;
-              </blockquote>
-            </div>
-
-            <div>
-              <p className="text-xs font-medium tabular-nums text-muted-foreground">
-                02
-              </p>
-              <blockquote className="mt-1 text-sm font-medium tracking-tight text-foreground">
-                &ldquo;Modern problems require modern solutions.&rdquo;
-              </blockquote>
-              <p className="mt-1 text-xs text-muted-foreground">
-                Dave Chappelle · Chappelle&apos;s Show (2004)
-              </p>
-            </div>
           </div>
         </div>
       </section>
@@ -271,6 +300,55 @@ export function AboutTab() {
           </div>
         ) : null}
       </article>
+
+      {/* Philosophy & Psychology Dialog (Epithets + Humans Are Paintings) */}
+      <Dialog open={showPhilosophy} onOpenChange={setShowPhilosophy}>
+        <DialogContent className="rounded-3xl p-4 sm:max-w-2xl sm:p-6">
+          <DialogHeader className="border-b pb-4 pr-8">
+            <DialogTitle className="text-lg font-semibold tracking-tight text-foreground">
+              Humans Are Paintings
+            </DialogTitle>
+            <DialogDescription className="text-xs text-muted-foreground">
+              by Rexshimura · Philosophy &amp; Psychology
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="thin-scrollbar max-h-[68svh] space-y-6 overflow-y-auto pr-1 pt-2">
+            <div className="max-w-[65ch] space-y-4 text-sm leading-relaxed text-foreground/90">
+              {PHILOSOPHY_PARAGRAPHS.map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
+              ))}
+            </div>
+
+            <div className="space-y-2.5 border-t pt-5">
+              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                Epithets
+              </p>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <p className="text-xs font-medium tabular-nums text-muted-foreground">
+                    01
+                  </p>
+                  <blockquote className="mt-1 text-sm font-medium tracking-tight text-foreground">
+                    &ldquo;Cause and effect — all actions from before lead me to this moment.&rdquo;
+                  </blockquote>
+                </div>
+                <div>
+                  <p className="text-xs font-medium tabular-nums text-muted-foreground">
+                    02
+                  </p>
+                  <blockquote className="mt-1 text-sm font-medium tracking-tight text-foreground">
+                    &ldquo;Modern problems require modern solutions.&rdquo;
+                  </blockquote>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Dave Chappelle · Chappelle&apos;s Show (2004)
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }
