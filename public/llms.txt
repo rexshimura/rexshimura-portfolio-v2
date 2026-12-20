@@ -1,0 +1,49 @@
+# John Paul P. Mahilom (Rexshimura / Yi Zaha)
+
+> Prototyping unique solutions to complex problems.
+> "Make it exist first, then improve it later."
+
+Portfolio of **John Paul P. Mahilom** (also known as **Rexshimura** / **Yi Zaha**), operating under **Ravenlabs Development**, based in Cebu, Philippines (UTC+8).
+
+BSIT candidate at Cebu Technological University – Main Campus (capstone completed and defended; skills test passed). Focused on Context Engineering, Software Engineering, Web Engineering, AI Engineering, Game Development, and IoT prototyping. Open to research collaborations, full-time software engineering roles, and technical exchanges.
+
+## Core Links
+
+- Portfolio: https://rexshimura-portfolio.vercel.app/
+- Resume (PDF): https://rexshimura-portfolio.vercel.app/docs/john-paul-mahilom-resume.pdf
+- Email: mailto:jpmahilom24@gmail.com
+- GitHub: https://github.com/rexshimura
+- LinkedIn: https://www.linkedin.com/in/john-paul-mahilom-2557b7397/
+- ResearchGate: https://www.researchgate.net/profile/John-Paul-Mahilom
+- Instagram: https://www.instagram.com/rexshimura/
+- TikTok: https://www.tiktok.com/@rexshimura
+
+## Key Projects
+
+- **Ensemble: Real-Time Video Collaboration & Freelance Marketplace (2026, BSIT Capstone — Completed & Defended):** Structure-first real-time video collaboration workspace and freelance marketplace platform with integrated AI review workflows and role-based authentication.
+- **ProEv: Instructor Evaluation Profiling System with Facial Recognition (2025):** Digital platform integrating AWS facial recognition for identity-verified instructor evaluation and analytics. (https://github.com/rexshimura/instructor-eval)
+- **Operational Requisition and Procurement Management System / OPRMS (2025):** Web-based ERP platform for BCJ Logistics integrating requisition, inventory, and procurement into a role-based workflow.
+- **CookMate AI Chatbot (2025):** AI kitchen assistant using natural language chat (LLM / Groq API) to generate and personalize recipes. (Live: https://cookmate-frontend.vercel.app/ | Repo: https://github.com/rexshimura/CookMate)
+- **MaPro: Barangay Records System (2025):** Community citizen data indexing, automated statistics, and transaction logging (Python, Qt Designer, PostgreSQL, Laravel, React). (https://github.com/rexshimura/barangay-records)
+- **CARUT (2025):** Lightweight desktop background automation utility for automatic clipboard screenshot saving. (https://github.com/rexshimura/clipboard-interceptor-util)
+- **CropCap (2025):** Chrome extension for quick region cropping and GIF export. (https://github.com/rexshimura/cropcap-chrome-extention-dev)
+- **Games & Interactive Tools (2025):** FishTyper, Cat vs Evil, Ball Battle Simulator, Unit Battle Simulator, SoundLab, Ascii Cam, Moalboal Tourist Website, and Petmosphere.
+
+## Education
+
+- **Cebu Technological University – Main Campus:** Bachelor of Science in Information Technology (BSIT), 4th Year (capstone completed and defended; skills test passed).
+- **Asian Institute of Computer Studies (AICS) – Cebu:** Senior High School, ICT Strand (With High Honors, Programmer of the Year).
+- **Abellana National School:** Junior High School, Draftsmanship & Technical Drawing Specialization.
+
+## Technical Stack
+
+- **Languages:** TypeScript, JavaScript, Python, PHP, Java, C, C++, C#, SQL, Bash, Shell Scripting
+- **Frameworks & Web:** React, Next.js, Vite, Vue, Inertia.js, React Native, Expo, Node.js, Laravel, Django, Flask, Tailwind CSS, Bootstrap
+- **Cloud, Databases & AI:** AWS, Google Firebase, Firestore, Supabase, Vercel, PostgreSQL, MySQL, MongoDB, Groq AI, Gemini AI, OpenAI API, Xendit
+- **IoT & Networking:** Arduino UNO, Raspberry Pi, ESP32, Hardware Sensors, Cisco Packet Tracer, VLSM, IP Subnetting
+
+## Certifications
+
+- freeCodeCamp — Responsive Web Design (July 2023)
+- Cisco Networking Academy — Cisco Networking Essentials (April 2024)
+- Interaction Design Foundation — UI/UX Design Fundamentals (May 2024)

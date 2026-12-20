@@ -89,10 +89,11 @@ export function AboutTab() {
               </span>
             </div>
             <p className="mt-1.5 max-w-[60ch] text-sm leading-relaxed text-muted-foreground">
-              Based in {PROFILE.location} and currently a 4th-year BSIT student. I build
-              lean, fast software from UI primitives and backend APIs to AI workflows and
-              games—prioritizing optimization and clarity before visual polish, doing most
-              of my deep building as a night owl.
+              Based in {PROFILE.location} and a 4th-year BSIT candidate (capstone completed
+              and defended; skills test passed). Guided by &ldquo;Make it exist first, then
+              improve it later,&rdquo; I build lean, fast software from UI primitives and
+              backend APIs to AI workflows and games—prioritizing optimization and clarity
+              before visual polish, doing most of my deep building as a night owl.
             </p>
           </div>
         </div>

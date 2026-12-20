@@ -84,7 +84,7 @@ export const PROFILE = {
   name: 'John Paul P. Mahilom',
   aliases: 'Rexshimura · Yi Zaha',
   headline:
-    'Context, Software, Web, and AI Engineering. Building fast, restrained interfaces with TypeScript and React. Open to full-time roles.',
+    'Prototyping unique solutions to complex problems. Context, Software, Web, and AI Engineering with TypeScript and React. Open to research collaborations and full-time roles.',
   avatar: '/img/me3.jpg',
   email: 'jpmahilom24@gmail.com',
   gmailComposeUrl:
@@ -149,7 +149,7 @@ export const PROJECTS: ProjectItem[] = [
     approach:
       'Built a unified workspace combining frame-accurate review, freelance matching, and AI-assisted feedback.',
     outcome:
-      'BSIT Capstone build at Cebu Technological University – Main Campus consolidating real-time collaboration and marketplace workflows.',
+      'Completed and defended BSIT Capstone at Cebu Technological University – Main Campus (skills test passed), consolidating real-time collaboration and marketplace workflows.',
     stack: ['Real-Time', 'Video-Collaboration', 'Marketplace', 'AI'],
     thumbnail: {
       light: '/projects/ensemble/thumb-light.jpg',
