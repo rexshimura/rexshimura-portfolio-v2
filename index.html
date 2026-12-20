@@ -42,10 +42,15 @@
         color: #171717;
         background: #ffffff;
         line-height: 1.6;
+        opacity: 0;
+        animation: seo-fallback-reveal 0.2s ease 0.8s forwards;
       }
       .dark .seo-fallback {
         color: #ededed;
         background: #0a0a0a;
+      }
+      @keyframes seo-fallback-reveal {
+        to { opacity: 1; }
       }
       .seo-fallback h1 { font-size: 1.5rem; font-weight: 600; margin: 1rem 0 0.5rem; }
       .seo-fallback h2 { font-size: 1rem; font-weight: 600; margin: 1.25rem 0 0.5rem; }
@@ -53,6 +58,11 @@
       .seo-fallback a { color: inherit; text-decoration: underline; }
       .seo-fallback ul { padding-left: 1.25rem; }
     </style>
+    <noscript>
+      <style>
+        .seo-fallback { opacity: 1; animation: none; }
+      </style>
+    </noscript>
 
     <!-- Open Graph / Link Preview -->
     <meta property="og:type" content="website" />
