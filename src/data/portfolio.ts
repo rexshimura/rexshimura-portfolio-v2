@@ -659,6 +659,17 @@ export const CERTIFICATIONS: CertificationItem[] = [
     tags: ['HTML5', 'CSS3', 'Responsive'],
   },
   {
+    id: 'cisco-cyber',
+    issuer: 'Cisco Networking Academy',
+    title: 'Introduction to Cybersecurity',
+    issued: 'Issued April 24, 2026',
+    year: '2026',
+    summary:
+      'Verified Credly badge covering cyber best practices, network vulnerabilities, threat detection, defense, and data privacy and confidentiality.',
+    image: '/cert/cisco-cybersecurity.jpg',
+    tags: ['Cybersecurity', 'Threat Detection', 'Privacy'],
+  },
+  {
     id: 'ixdf-uiux',
     issuer: 'Interaction Design Foundation',
     title: 'UI/UX Design Fundamentals',
