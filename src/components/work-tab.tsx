@@ -28,6 +28,7 @@ import {
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuLabel,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
@@ -835,7 +836,7 @@ export function WorkTab() {
               ) : null}
             </div>
 
-            <DropdownMenu>
+            <DropdownMenu modal={false}>
               <DropdownMenuTrigger
                 render={
                   <Button
@@ -849,29 +850,31 @@ export function WorkTab() {
                 <span>{categoryFilter === 'All' ? 'Filter' : categoryFilter}</span>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-52 rounded-xl p-1.5">
-                <DropdownMenuLabel className="px-2 py-1.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-                  Categories
-                </DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuRadioGroup
-                  value={categoryFilter}
-                  onValueChange={(value) => setCategoryFilter(value as FilterOption)}
-                >
-                  {(['All', 'Featured', ...PROJECT_CATEGORIES] as FilterOption[]).map(
-                    (cat) => (
-                      <DropdownMenuRadioItem
-                        key={cat}
-                        value={cat}
-                        className="flex items-center justify-between rounded-lg py-2 text-xs font-medium"
-                      >
-                        <span>{cat}</span>
-                        <span className="ml-auto pl-3 text-[11px] tabular-nums text-muted-foreground">
-                          {categoryCounts[cat]}
-                        </span>
-                      </DropdownMenuRadioItem>
-                    )
-                  )}
-                </DropdownMenuRadioGroup>
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel className="px-2 py-1.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                    Categories
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuRadioGroup
+                    value={categoryFilter}
+                    onValueChange={(value) => setCategoryFilter(value as FilterOption)}
+                  >
+                    {(['All', 'Featured', ...PROJECT_CATEGORIES] as FilterOption[]).map(
+                      (cat) => (
+                        <DropdownMenuRadioItem
+                          key={cat}
+                          value={cat}
+                          className="flex items-center justify-between rounded-lg py-2 text-xs font-medium"
+                        >
+                          <span>{cat}</span>
+                          <span className="ml-auto pl-3 text-[11px] tabular-nums text-muted-foreground">
+                            {categoryCounts[cat]}
+                          </span>
+                        </DropdownMenuRadioItem>
+                      )
+                    )}
+                  </DropdownMenuRadioGroup>
+                </DropdownMenuGroup>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
