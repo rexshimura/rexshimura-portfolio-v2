@@ -637,14 +637,25 @@ export const EDUCATION: EducationItem[] = [
 
 export const CERTIFICATIONS: CertificationItem[] = [
   {
+    id: 'ey-microsoft-ai',
+    issuer: 'EY & Microsoft',
+    title: 'AI Skills Passport',
+    issued: 'Completed 2026',
+    year: '2026',
+    summary:
+      'Completed both the general and employability sections covering foundational AI skills, Sustainability, Business & Entrepreneurship, or Technology.',
+    image: '/cert/ey-microsoft.jpg',
+    tags: ['AI', 'Microsoft', 'Employability'],
+  },
+  {
     id: 'fcc-rwd',
     issuer: 'freeCodeCamp',
     title: 'Responsive Web Design',
-    issued: 'Issued July 20, 2023',
-    year: '2023',
+    issued: 'Issued December 20, 2026',
+    year: '2026',
     summary:
-      'Core proficiency in HTML5, CSS3, Flexbox, CSS Grid, and responsive layout strategies across devices.',
-    image: '/cert/ct_2.png',
+      'Representing ~300 hours of coursework and a 100% exam pass in HTML5, CSS3, Flexbox, CSS Grid, and responsive layout strategies across devices.',
+    image: '/cert/freecodecamp-rwd-2026.jpg',
     tags: ['HTML5', 'CSS3', 'Responsive'],
   },
   {
