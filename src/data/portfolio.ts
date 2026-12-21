@@ -180,6 +180,37 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
+    id: 'hexel',
+    index: '07',
+    title: 'Hexel — Sprite & Paint Maker Studio',
+    year: '2026',
+    category: 'Tools',
+    featured: true,
+    summary:
+      'A fast browser-based sprite and paint maker studio with pixel art, paper drawing pens, layers per frame, onion skinning, animated GIF export, and a community showcase.',
+    problem:
+      'Quickly sketching animated sprites and frame-by-frame pixel art in the browser often meant juggling heavy desktop suites or stripped-down tools.',
+    approach:
+      'Built a studio workspace with React, TypeScript, and Zustand supporting per-frame layers, onion skinning, paper drawing pens, gifenc GIF export, and Firebase-backed community sharing.',
+    outcome:
+      'Shipped live on Vercel as an all-in-one browser studio for pixel art, frame animations, and pen-and-paper drawing.',
+    stack: ['TypeScript', 'React', 'Zustand', 'Firebase'],
+    thumbnail: {
+      light: '/projects/hexel/thumb-light.png',
+      dark: '/projects/hexel/thumb-dark.png',
+    },
+    supportingImages: [
+      '/projects/hexel/hexel_1.jpg',
+      '/projects/hexel/hexel_2.png',
+      '/projects/hexel/hexel_3.jpg',
+      '/projects/hexel/hexel_4.jpg',
+      '/projects/hexel/hexel_5.png',
+      '/projects/hexel/hexel_6.png',
+    ],
+    repoUrl: 'https://github.com/rexshimura/hexel-studio',
+    liveUrl: 'https://hexel-studio-omega.vercel.app/',
+  },
+  {
     id: 'moalboal',
     index: '06',
     title: 'Moalboal Tourist Website',
@@ -433,7 +464,6 @@ export const PROJECTS: ProjectItem[] = [
     title: 'FishTyper',
     year: '2025',
     category: 'Games',
-    featured: true,
     summary:
       'A deep-sea survival typing game where you dive deeper every second and fend off aggressive marine life by typing.',
     problem:
